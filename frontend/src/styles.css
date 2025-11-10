@@ -1,0 +1,67 @@
+:root {
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --muted: #eef7ff;
+  --text: #1a1a1a;
+  --sub: #4b5563;
+  --primary: #00a8ff;
+  --accent: #ff6b6b;
+  --border: #dbe4ec;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Ubuntu, Cantarell, 'Noto Sans', Helvetica, Arial, sans-serif;
+}
+
+.app { max-width: 960px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; padding: 0 16px; }
+.header { padding: 24px 0 16px; background: var(--bg); }
+.header-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand-logo { width: 140px; max-width: 100%; height: auto; }
+.brand-copy h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+.sub { margin: 0; color: var(--sub); font-size: 14px; max-width: 420px; }
+.header-actions .btn { background: var(--primary); color: #ffffff; border: none; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.header-actions .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(0,168,255,0.25); }
+
+.chat { flex: 1; overflow: auto; padding: 0 0 24px; display: flex; flex-direction: column; gap: 16px; }
+.msg { display: flex; }
+.msg.user { justify-content: flex-end; }
+.msg.assistant { justify-content: flex-start; }
+
+.bubble { max-width: 75%; border-radius: 14px; padding: 14px 16px; background: var(--panel); box-shadow: 0 12px 24px rgba(26,26,26,0.06); border: 1px solid var(--border); }
+.bubble.muted { opacity: .7; font-style: italic; }
+.msg.user .bubble { background: linear-gradient(175deg, var(--primary), #0090da); color: #ffffff; border: none; }
+.msg.assistant .bubble { background: var(--panel); border: 1px solid var(--border); }
+.role { font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+.content { white-space: pre-wrap; line-height: 1.6; font-size: 15px; }
+.content a.link-mask { color: var(--accent); text-decoration: underline; font-weight: 600; font-size: .95em; }
+.content img.inline-img { max-width: 200px; max-height: 200px; border-radius: 12px; display: inline-block; object-fit: contain; margin: 8px 0; border: 1px solid var(--border); background: var(--panel); box-shadow: 0 6px 18px rgba(26,26,26,0.08); }
+
+.thinking { margin-top: 12px; background: var(--muted); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.thinking > summary { cursor: pointer; color: var(--primary); font-size: 13px; font-weight: 600; list-style: none; }
+.thinking[open] > summary { color: var(--accent); }
+.thinking ul { margin: 10px 0 0; padding-left: 18px; color: var(--sub); font-size: 13px; }
+.thinking li { margin-bottom: 4px; }
+
+.composer { padding: 20px 0 28px; display: flex; gap: 12px; border-top: 1px solid var(--border); background: var(--bg); }
+.input { flex: 1; border-radius: 14px; padding: 14px 18px; border: 1px solid var(--border); background: #ffffff; color: var(--text); font-size: 15px; box-shadow: 0 10px 18px rgba(26,26,26,0.04); }
+.input:focus { outline: 2px solid rgba(0,168,255,0.25); border-color: var(--primary); }
+.input::placeholder { color: rgba(75,85,99,.6); }
+.send { border: none; border-radius: 999px; background: linear-gradient(160deg, var(--primary), #0d8fe4); color: white; padding: 14px 24px; font-weight: 600; cursor: pointer; box-shadow: 0 12px 24px rgba(0,168,255,0.25); transition: transform .18s ease, box-shadow .18s ease; }
+.send:hover:not([disabled]) { transform: translateY(-1px); box-shadow: 0 16px 30px rgba(0,168,255,0.3); }
+.send[disabled] { opacity: .6; cursor: not-allowed; box-shadow: none; }
+
+@media (max-width: 720px) {
+  .app { padding: 0 12px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .brand-logo { width: 120px; }
+  .brand-copy h1 { font-size: 24px; }
+  .bubble { max-width: 90%; }
+  .composer { flex-direction: column; }
+  .send { width: 100%; justify-content: center; }
+}
